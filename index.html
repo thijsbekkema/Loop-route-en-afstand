@@ -95,7 +95,7 @@ button:focus-visible,input:focus-visible+i{outline:2px solid var(--fries);outlin
   #toast{left:auto;right:16px;width:368px;margin:0}
 }
 
-.tabs{display:grid;grid-template-columns:1fr 1fr;margin:-4px -4px 12px;border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;margin:-4px -4px 12px;border-bottom:1px solid var(--line)}
 .tabs button{border:0;background:none;padding:10px 4px 11px;font-size:16px;font-weight:600;color:var(--muted);
   border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--fries)}
@@ -153,6 +153,55 @@ button:focus-visible,input:focus-visible+i{outline:2px solid var(--fries);outlin
 #clear.armed{background:var(--pompe);color:#fff}
 
 #more{margin-top:14px}
+/* training tab: no map, only the schedule */
+body.tab-training #mapWrap{display:none}
+body.tab-training #sheet{margin-top:0;border-radius:0;box-shadow:none;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+body.tab-training .modes,body.tab-training .readout,body.tab-training #extra,body.tab-training #miniBar,
+body.tab-training #issue,body.tab-training .actions{display:none!important}
+body.tab-training #more > :not(.version){display:none!important}
+@media (min-width:900px){
+  body.tab-training{display:block;height:auto;overflow:auto}
+  body.tab-training #sheet{height:auto;max-width:640px;margin:0 auto;overflow:visible}
+}
+.tcard{background:var(--surface-2);border-radius:14px;padding:12px;margin-bottom:10px}
+.tcard .segm{background:var(--line)}
+.tcardHead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px}
+.tcardHead b{font-size:16px;font-weight:600}
+.tcardHead .switch{padding:0}
+.trow{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.tlabel{font-size:14px;color:var(--muted);min-width:66px}
+.tfield{display:flex;align-items:center;gap:6px}
+.tfield input{width:80px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);
+  font:600 17px var(--font);text-align:center;font-variant-numeric:tabular-nums;-webkit-user-select:text;user-select:text}
+.tfield span{font-size:14px;color:var(--muted)}
+.tcalc{text-align:right;margin-top:8px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.segm.unit{grid-template-columns:auto auto}
+.segm.unit button{padding:6px 9px;font-size:13px}
+.segm.mini button{padding:6px 10px;font-size:14px}
+.iconBtn{border:0;background:none;width:36px;height:36px;border-radius:9px;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.iconBtn svg{width:19px;height:19px}
+.addBlock{width:100%;border:1.5px dashed var(--unknown);background:transparent;border-radius:14px;padding:12px;
+  font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;margin-bottom:10px}
+.reps{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.reps small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+.tcard.rep{box-shadow:inset 4px 0 0 var(--fries)}
+.tfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.tfoot .tcalc{margin-top:0}
+.repChip{display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 12px 7px 10px;font-size:13px;font-weight:600;
+  background:var(--line);color:var(--ink);cursor:pointer}
+.repChip svg{width:15px;height:15px}
+.repChip[aria-pressed="true"]{background:var(--fries);color:#fff}
+.reps .mins{padding:0}
+.trainHint{font-size:13px;color:var(--muted);margin:-2px 2px 12px;line-height:1.4}
+.trainTotals{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:5;background:var(--ink);color:var(--surface);
+  border-radius:16px;padding:14px 16px;margin-top:4px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.ttRow{display:flex;justify-content:space-between;gap:12px}
+.ttRow small{display:block;font-size:12px;opacity:.75}
+.ttRow b{display:block;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ttRow div:last-child{text-align:right}
+.ttSub{font-size:13px;opacity:.8;margin-top:6px;line-height:1.4;font-variant-numeric:tabular-nums}
+.ttBtn{margin-top:10px;width:100%;border:0;border-radius:11px;padding:11px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+.ttBtn:disabled{opacity:.5;cursor:default}
 
 .group{border-top:1px solid var(--line);padding:6px 0 10px}
 .group h3{font-size:14px;font-weight:600;margin:12px 0 6px;color:var(--ink)}
@@ -235,13 +284,27 @@ button:focus-visible,input:focus-visible+i{outline:2px solid var(--fries);outlin
 
 <section id="sheet" aria-label="Route">
   <div class="tabs" role="tablist" aria-label="Weergave">
-    <button role="tab" data-tab="tekenen">Route tekenen</button>
-    <button role="tab" data-tab="rondje">Rondje maken</button>
+    <button role="tab" data-tab="tekenen">Tekenen</button>
+    <button role="tab" data-tab="rondje">Rondje</button>
+    <button role="tab" data-tab="training">Training</button>
   </div>
   <div class="modes" role="radiogroup" aria-label="Activiteit">
     <button role="radio" data-mode="hardlopen">Hardlopen</button>
     <button role="radio" data-mode="trail">Trailrunning</button>
     <button role="radio" data-mode="wandelen">Wandelen</button>
+  </div>
+
+  <div id="trainPanel" hidden>
+    <p class="trainHint">Kies per onderdeel of je de snelheid invult in km/u of min/km. Tijden en tempo typ je als minuten:seconden, bijvoorbeeld 1,30 voor 1:30. Afstanden in km (0,4) of meters (400).</p>
+    <div id="trainBlocks"></div>
+    <div class="trainTotals" id="trainTotals" aria-live="polite">
+      <div class="ttRow">
+        <div><small>Trainingsafstand</small><b id="ttDist">0,00 km</b></div>
+        <div><small>Trainingstijd</small><b id="ttTime">0:00</b></div>
+      </div>
+      <p class="ttSub" id="ttSub"></p>
+      <button class="ttBtn" id="ttLoop">Maak een rondje van deze afstand</button>
+    </div>
   </div>
 
   <div id="loopPanel" hidden>
@@ -358,7 +421,7 @@ button:focus-visible,input:focus-visible+i{outline:2px solid var(--fries);outlin
       Tik op een punt om het te verwijderen, sleep om het te verplaatsen.<br>
       <button class="link" id="clearCache">Opgeslagen kaartdata wissen</button></p>
     <p class="foot" id="regionNote" hidden></p>
-    <p class="version">Afstand · versie 1.13 · 25 november 2026</p>
+    <p class="version">Afstand · versie 1.17 · 25 november 2026</p>
   </div>
 </section>
 
@@ -615,7 +678,7 @@ const $ = id => document.getElementById(id);
 const SURF_DEFAULTS = { hardlopen: { paved: true, unpaved: false }, trail: { paved: false, unpaved: true }, wandelen: { paved: true, unpaved: true } };
 const state = { mode: 'hardlopen', paved: true, unpaved: false, surf: JSON.parse(JSON.stringify(SURF_DEFAULTS)), follow: true, paces: { wandelen: 720, hardlopen: 360, trail: 420 },
   wu: { on: false, min: 10 }, cd: { on: false, min: 10 }, layer: 'topo', home: null, stats: true,
-  tab: 'tekenen', loop: { by: 'afstand', km: 10, min: 60, start: null }, wps: [], segs: [] };
+  tab: 'tekenen', loop: { by: 'afstand', km: 10, min: 60, start: null }, training: defaultTraining(), wps: [], segs: [] };
 // Each tab keeps its own route; the inactive one is parked here.
 const routes = { tekenen: null, rondje: null };
 let loopStartMarker = null, loopCands = [], loopIdx = 0;
@@ -625,14 +688,15 @@ const graph = new Graph();
 function save() {
   try {
     localStorage.setItem(STORE, JSON.stringify({ mode: state.mode, paved: state.paved, unpaved: state.unpaved, follow: state.follow,
-      paces: state.paces, wu: state.wu, cd: state.cd, layer: state.layer, home: state.home, stats: state.stats, surf: state.surf, tab: state.tab, loop: state.loop, routes: routesOut(), loopSegs: loopSegsOut() }));
+      paces: state.paces, wu: state.wu, cd: state.cd, layer: state.layer, home: state.home, stats: state.stats, surf: state.surf, tab: state.tab, loop: state.loop, training: state.training, routes: routesOut(), loopSegs: loopSegsOut() }));
   } catch (e) { /* private mode or full */ }
   if (typeof scheduleStats === 'function') scheduleStats();
 }
 function routesOut() {
   const out = (list) => list.map(w => [+w.lat.toFixed(6), +w.lng.toFixed(6)]);
-  const other = state.tab === 'tekenen' ? 'rondje' : 'tekenen';
-  return { [state.tab]: out(state.wps), [other]: routes[other] ? out(routes[other].wps) : [] };
+  const res = {};
+  for (const tab of ['tekenen', 'rondje']) res[tab] = tab === state.tab ? out(state.wps) : (routes[tab] ? out(routes[tab].wps) : []);
+  return res;
 }
 // The generated loop is stored with its geometry, so it comes back exactly as it was made.
 function loopSegsOut() {
@@ -1453,16 +1517,22 @@ regionReady.then(() => {
 function syncTabUI() {
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
   $('loopPanel').hidden = state.tab !== 'rondje';
+  $('trainPanel').hidden = state.tab !== 'training';
+  document.body.classList.toggle('tab-training', state.tab === 'training');
+  if (state.tab === 'training') renderTraining();
   syncLoopUI(); updateStats();
 }
 function switchTab(tab) {
   if (tab === state.tab) return;
   sendRouteStats();
   for (const wp of state.wps) map.removeLayer(wp.marker);
-  routes[state.tab] = { wps: state.wps, segs: state.segs, stale: false };
+  const wasTraining = state.tab === 'training';
+  if (!wasTraining) routes[state.tab] = { wps: state.wps, segs: state.segs, stale: false };
   state.tab = tab;
-  const r = routes[tab] || { wps: [], segs: [], stale: false };
-  routes[tab] = null;
+  const r = (tab !== 'training' && routes[tab]) || { wps: [], segs: [], stale: false };
+  if (tab !== 'training') routes[tab] = null;
+  if (wasTraining) setTimeout(() => map.invalidateSize(), 60);
+  if (tab === 'training') { window.scrollTo(0, 0); countFeature('functie-training', 'Training'); }
   state.wps = r.wps; state.segs = r.segs;
   for (const wp of state.wps) wp.marker.addTo(map);
   if (tab === 'rondje' && !state.loop.start && state.home) state.loop.start = { lat: state.home.lat, lng: state.home.lng, name: state.home.name };
@@ -1473,13 +1543,198 @@ function switchTab(tab) {
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
+/* --- training calculator ("Training") --- */
+function defaultTraining() {
+  return { v: 2, reps: 1,
+    wu: { on: true, sec: 300, kmh: 5, unit: 'kmh' }, cd: { on: true, sec: 300, kmh: 5, unit: 'kmh' },
+    blocks: [{ type: 'inspanning', by: 'tijd', sec: 1200, km: 3, kmh: 10, unit: 'pace', rep: true }, { type: 'rust', by: 'tijd', sec: 120, km: 0.2, kmh: 5, unit: 'kmh', rep: true }] };
+}
+function cleanTraining(x) {
+  const d = defaultTraining();
+  if (!x || typeof x !== 'object') return d;
+  const num = (v, lo, hi, def) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : def);
+  // older versions had one unit for everything
+  const unit = (p, def) => (p && (p.unit === 'pace' || p.unit === 'kmh') ? p.unit : (x.unit === 'pace' || x.unit === 'kmh' ? x.unit : def));
+  const part = (p, def) => ({ on: p && typeof p.on === 'boolean' ? p.on : def.on, sec: num(p && p.sec, 6, 36000, def.sec), kmh: num(p && p.kmh, 1, 30, def.kmh), unit: unit(p, def.unit) });
+  const blocks = Array.isArray(x.blocks) ? x.blocks.slice(0, 10).map(b => {
+    const type = b && b.type === 'rust' ? 'rust' : 'inspanning';
+    return { type, by: b && b.by === 'afstand' ? 'afstand' : 'tijd',
+      sec: num(b && b.sec, 6, 36000, 600), km: num(b && b.km, 0.01, 100, 1), kmh: num(b && b.kmh, 1, 30, 10),
+      rep: b && typeof b.rep === 'boolean' ? b.rep : true, // earlier versions repeated every block
+      // from version 2 on, an effort block is shown in min/km unless it was changed afterwards
+      unit: type === 'inspanning' && x.v !== 2 ? 'pace' : unit(b, type === 'rust' ? 'kmh' : 'pace') };
+  }) : d.blocks;
+  return { v: 2, reps: Math.round(num(x.reps, 1, 30, 1)),
+    wu: part(x.wu, d.wu), cd: part(x.cd, d.cd), blocks: blocks.length ? blocks : d.blocks };
+}
+const pad2 = n => String(n).padStart(2, '0');
+function fmtClock(sec) {
+  sec = Math.round(sec);
+  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  return h ? h + ':' + pad2(m) + ':' + pad2(s) : m + ':' + pad2(s);
+}
+// "20" = 20 min, "1,30" / "1.30" / "1:30" = 1 min 30 s, "1:05:00" = 1 hour 5 min
+function parseClock(str) {
+  const p = String(str).trim().split(/[:.,]/);
+  if (!p[0] && p.length === 1) return NaN;
+  const n = p.map(x => (x === '' ? 0 : Number(x)));
+  if (n.some(v => !Number.isFinite(v) || v < 0)) return NaN;
+  if (p.length === 1) return n[0] * 60;
+  const sec = s => (s.length === 1 ? Number(s) * 10 : Number(s));
+  if (p.length === 2) { const s = sec(p[1]); return s < 60 ? n[0] * 60 + s : NaN; }
+  if (p.length === 3) { const s = sec(p[2]); return s < 60 && n[1] < 60 ? n[0] * 3600 + n[1] * 60 + s : NaN; }
+  return NaN;
+}
+function parseKm(str) { const v = Number(String(str).trim().replace(',', '.')); return Number.isFinite(v) && v > 0 ? (v > 60 ? v / 1000 : v) : NaN; }
+function fmtKmShort(km) { return km < 1 ? Math.round(km * 1000) + ' m' : nf2.format(km) + ' km'; }
+const fmtSpeed = (kmh, unit) => (unit === 'pace' ? fmtClock(3600 / kmh) : nf1.format(kmh));
+function parseSpeed(str, unit) {
+  if (unit === 'pace') { const s = parseClock(str); return s > 0 ? 3600 / s : NaN; }
+  const v = Number(String(str).trim().replace(',', '.')); return Number.isFinite(v) && v > 0 ? v : NaN;
+}
+function partCalc(o) { return o.by === 'afstand' ? { km: o.km, sec: o.km / o.kmh * 3600 } : { sec: o.sec, km: o.kmh * o.sec / 3600 }; }
+function calcText(o) { const c = partCalc(o); return o.by === 'afstand' ? '≈ ' + fmtClock(c.sec) + ' min' : '≈ ' + fmtKmShort(c.km); }
+const TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m6 6 1 14h10l1-14"/></svg>';
+function speedRow(o) {
+  const u = (v, label) => '<button role="radio" data-f="unit" data-v="' + v + '" aria-checked="' + (o.unit === v) + '">' + label + '</button>';
+  return '<div class="trow"><span class="tlabel">Snelheid</span><label class="tfield"><input data-f="speed" inputmode="decimal" aria-label="Snelheid in '
+    + (o.unit === 'pace' ? 'minuten per km' : 'km per uur') + '" value="' + fmtSpeed(o.kmh, o.unit) + '"></label>'
+    + '<div class="segm mini unit" role="radiogroup" aria-label="Eenheid">' + u('kmh', 'km/u') + u('pace', 'min/km') + '</div></div>';
+}
+const REPEAT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>';
+function edgeCard(k, title) {
+  const o = state.training[k];
+  return '<div class="tcard" data-k="' + k + '"><div class="tcardHead"><b>' + title + '</b><label class="switch"><input type="checkbox" data-f="on"'
+    + (o.on ? ' checked' : '') + ' aria-label="' + title + ' aan of uit"><i></i></label></div>'
+    + (o.on ? '<div class="trow"><span class="tlabel">Duur</span><label class="tfield"><input data-f="val" inputmode="decimal" aria-label="Duur in minuten" value="'
+      + fmtClock(o.sec) + '"><span>min</span></label></div>' + speedRow(Object.assign({ by: 'tijd' }, o))
+      + '<div class="tcalc" data-calc>' + calcText(Object.assign({ by: 'tijd' }, o)) + '</div>' : '')
+    + '</div>';
+}
+function blockCard(b, i, n) {
+  const seg = (f, v, label, cur) => '<button role="radio" data-f="' + f + '" data-v="' + v + '" aria-checked="' + (cur === v) + '">' + label + '</button>';
+  return '<div class="tcard' + (b.rep ? ' rep' : '') + '" data-k="b' + i + '"><div class="tcardHead"><b>Blok ' + (i + 1) + '</b>'
+    + '<div class="segm mini" role="radiogroup" aria-label="Soort blok">' + seg('type', 'inspanning', 'Inspanning', b.type) + seg('type', 'rust', 'Rust', b.type) + '</div>'
+    + (n > 1 ? '<button class="iconBtn" data-f="del" aria-label="Blok ' + (i + 1) + ' verwijderen">' + TRASH + '</button>' : '<span style="width:36px"></span>') + '</div>'
+    + '<div class="trow"><div class="segm mini" role="radiogroup" aria-label="Duur of afstand">' + seg('by', 'tijd', 'Duur', b.by) + seg('by', 'afstand', 'Afstand', b.by) + '</div>'
+    + '<label class="tfield"><input data-f="val" inputmode="decimal" aria-label="' + (b.by === 'tijd' ? 'Duur' : 'Afstand') + '" value="'
+    + (b.by === 'tijd' ? fmtClock(b.sec) : nf2.format(b.km)) + '"><span>' + (b.by === 'tijd' ? 'min' : 'km') + '</span></label></div>'
+    + speedRow(b)
+    + '<div class="tfoot"><button class="repChip" data-f="repsel" aria-pressed="' + !!b.rep + '">' + REPEAT_ICON + 'Herhalen</button>'
+    + '<div class="tcalc" data-calc>' + calcText(b) + '</div></div></div>';
+}
+function repLabel() {
+  const nums = state.training.blocks.map((b, i) => (b.rep ? i + 1 : 0)).filter(Boolean);
+  if (!nums.length) return '<b>Herhalen</b><small>Tik bij een blok op Herhalen</small>';
+  const list = nums.length === 1 ? String(nums[0]) : nums.slice(0, -1).join(', ') + ' en ' + nums[nums.length - 1];
+  return '<b>Blok ' + list + ' herhalen</b>';
+}
+function renderTraining() {
+  const T = state.training;
+  let h = edgeCard('wu', 'Warming-up');
+  T.blocks.forEach((b, i) => { h += blockCard(b, i, T.blocks.length); });
+  if (T.blocks.length < 10) h += '<button class="addBlock" data-f="add">+ Blok toevoegen</button>';
+  h += '<div class="tcard reps" data-k="reps"><div>' + repLabel() + '</div><div class="mins"><button data-f="rep" data-v="-1" aria-label="Minder herhalingen">−</button>'
+    + '<input data-f="reps" inputmode="numeric" aria-label="Aantal keer" value="' + T.reps + '"><span>×</span><button data-f="rep" data-v="1" aria-label="Meer herhalingen">+</button></div></div>';
+  h += edgeCard('cd', 'Cooling-down');
+  $('trainBlocks').innerHTML = h;
+  updateTrainTotals();
+}
+function trainObj(k) { return k === 'wu' || k === 'cd' ? state.training[k] : state.training.blocks[Number(k.slice(1))]; }
+function trainTotals() {
+  const T = state.training, t = { sec: 0, km: 0, effSec: 0, effKm: 0, restSec: 0, restKm: 0 };
+  for (const k of ['wu', 'cd']) if (T[k].on) { const c = partCalc(Object.assign({ by: 'tijd' }, T[k])); t.sec += c.sec; t.km += c.km; }
+  for (const b of T.blocks) {
+    const c = partCalc(b);
+    const x = b.rep ? T.reps : 1;
+    t.sec += c.sec * x; t.km += c.km * x;
+    if (b.type === 'rust') { t.restSec += c.sec * x; t.restKm += c.km * x; } else { t.effSec += c.sec * x; t.effKm += c.km * x; }
+  }
+  return t;
+}
+function updateTrainTotals() {
+  const t = trainTotals();
+  $('ttDist').textContent = nf2.format(t.km) + ' km';
+  $('ttTime').textContent = fmtClock(t.sec);
+  const avg = t.km > 0 ? t.sec / t.km : 0;
+  $('ttSub').textContent = 'Inspanning ' + fmtClock(t.effSec) + ' · ' + fmtKmShort(t.effKm)
+    + (t.restSec ? '  |  Rust ' + fmtClock(t.restSec) + ' · ' + fmtKmShort(t.restKm) : '')
+    + (avg ? '  |  Gemiddeld ' + fmtClock(avg) + ' per km (' + nf1.format(3600 / avg) + ' km/u)' : '');
+  const km = Math.round(t.km * 10) / 10;
+  $('ttLoop').textContent = 'Maak een rondje van ' + nf1.format(km) + ' km';
+  $('ttLoop').disabled = km < 1 || km > 50;
+  document.querySelectorAll('#trainBlocks [data-k]').forEach(card => {
+    const k = card.dataset.k, el = card.querySelector('[data-calc]');
+    if (el && k !== 'reps') { const o = trainObj(k); el.textContent = calcText(k === 'wu' || k === 'cd' ? Object.assign({ by: 'tijd' }, o) : o); }
+  });
+}
+// Apply a typed value; returns false if it cannot be read (yet).
+function applyTrainInput(k, f, raw) {
+  const T = state.training;
+  if (k === 'reps') { const v = Math.round(Number(raw)); if (!(v >= 1 && v <= 30)) return false; T.reps = v; return true; }
+  const o = trainObj(k);
+  if (f === 'speed') { const v = parseSpeed(raw, o.unit); if (!(v >= 1 && v <= 30)) return false; o.kmh = v; return true; }
+  if (f === 'val') {
+    if ((k === 'wu' || k === 'cd') || o.by === 'tijd') { const v = parseClock(raw); if (!(v >= 6 && v <= 36000)) return false; o.sec = Math.round(v); return true; }
+    const v = parseKm(raw); if (!(v >= 0.01 && v <= 100)) return false; o.km = v; return true;
+  }
+  return false;
+}
+function formatTrainInput(inp, k, f) {
+  const T = state.training;
+  if (k === 'reps') { inp.value = T.reps; return; }
+  const o = trainObj(k);
+  if (f === 'speed') inp.value = fmtSpeed(o.kmh, o.unit);
+  else if (f === 'val') inp.value = (k === 'wu' || k === 'cd' || o.by === 'tijd') ? fmtClock(o.sec) : nf2.format(o.km);
+}
+$('trainBlocks').addEventListener('input', e => {
+  const inp = e.target.closest('input[data-f]'); if (!inp || inp.type === 'checkbox') return;
+  if (applyTrainInput(inp.closest('[data-k]').dataset.k, inp.dataset.f, inp.value)) { updateTrainTotals(); save(); }
+});
+$('trainBlocks').addEventListener('change', e => {
+  const inp = e.target.closest('input[data-f]'); if (!inp) return;
+  const k = inp.closest('[data-k]').dataset.k;
+  if (inp.type === 'checkbox') { state.training[k].on = inp.checked; renderTraining(); save(); return; }
+  applyTrainInput(k, inp.dataset.f, inp.value);
+  formatTrainInput(inp, k, inp.dataset.f); updateTrainTotals(); save();
+});
+$('trainBlocks').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
+$('trainBlocks').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-f]'); if (!btn) return;
+  const T = state.training, f = btn.dataset.f, card = btn.closest('[data-k]'), k = card && card.dataset.k;
+  if (f === 'add') {
+    const eff = !(T.blocks.length && T.blocks[T.blocks.length - 1].type === 'inspanning');
+    const last = T.blocks[T.blocks.length - 1];
+    T.blocks.push({ type: eff ? 'inspanning' : 'rust', by: 'tijd', sec: eff ? 300 : 120, km: 1, kmh: eff ? 10 : 5, unit: eff ? 'pace' : 'kmh', rep: last ? !!last.rep : true });
+  }
+  else if (f === 'del') T.blocks.splice(Number(k.slice(1)), 1);
+  else if (f === 'rep') T.reps = Math.min(30, Math.max(1, T.reps + Number(btn.dataset.v)));
+  else if (f === 'repsel') { const o = trainObj(k); o.rep = !o.rep; }
+  else if (f === 'type') { const o = trainObj(k); o.type = btn.dataset.v; o.unit = o.type === 'inspanning' ? 'pace' : 'kmh'; }
+  else if (f === 'by' || f === 'unit') trainObj(k)[f] = btn.dataset.v;
+  renderTraining(); save();
+});
+$('ttLoop').onclick = () => {
+  const km = Math.min(50, Math.max(1, Math.round(trainTotals().km * 10) / 10));
+  state.loop.by = 'afstand'; state.loop.km = km;
+  switchTab('rondje'); syncLoopUI(); window.scrollTo(0, 0);
+  if (state.loop.start) queue(runLoop);
+  else toast('Kies een startpunt op de kaart, dan maak ik een rondje van ' + nf1.format(km) + ' km.');
+};
+let featuresCounted = new Set();
+function countFeature(path, title) {
+  if (featuresCounted.has(path) || !statsOn() || !window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+  featuresCounted.add(path);
+  try { window.goatcounter.count({ path, title, event: true }); } catch (e) { /* best effort */ }
+}
+
 /* --- loop generator ("Rondje maken") --- */
 function loopTargetKm() { return state.loop.by === 'afstand' ? state.loop.km : state.loop.min * 60 / state.paces[state.mode]; }
 function fmtMinutes(m) { m = Math.round(m); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' u ' + (m % 60) + ' min'; }
 function syncLoopUI() {
   const L0 = state.loop, km = loopTargetKm();
   $('loopStartText').textContent = L0.start ? (L0.start.name || 'Punt op de kaart') : 'Tik op de kaart of zoek een adres';
-  document.querySelectorAll('.segm button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.by === L0.by)));
+  document.querySelectorAll('#loopPanel .segm button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.by === L0.by)));
   if (document.activeElement !== $('loopInput')) $('loopInput').value = L0.by === 'afstand' ? nf1.format(L0.km) : String(L0.min);
   $('loopInput').inputMode = L0.by === 'afstand' ? 'decimal' : 'numeric';
   $('loopUnit').textContent = L0.by === 'afstand' ? 'km' : 'min';
@@ -1516,7 +1771,7 @@ $('loopInput').addEventListener('change', () => setLoopVal(loopInputVal()));
 $('loopInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('loopInput').blur(); });
 $('loopMinus').onclick = () => setLoopVal(state.loop.by === 'afstand' ? state.loop.km - 1 : state.loop.min - 5);
 $('loopPlus').onclick = () => setLoopVal(state.loop.by === 'afstand' ? state.loop.km + 1 : state.loop.min + 5);
-document.querySelectorAll('.segm button').forEach(b => b.onclick = () => { state.loop.by = b.dataset.by; syncLoopUI(); updateStats(); save(); });
+document.querySelectorAll('#loopPanel .segm button').forEach(b => b.onclick = () => { state.loop.by = b.dataset.by; syncLoopUI(); updateStats(); save(); });
 $('loopSearch').onclick = () => { window.scrollTo(0, 0); openSearch(); };
 $('loopHere').onclick = () => {
   if (!navigator.geolocation) { toast('Locatie is niet beschikbaar op dit apparaat.'); return; }
@@ -1696,7 +1951,8 @@ function applyLoop(c) {
       state[k].on = saved[k].on === true;
       if (Number.isFinite(saved[k].min)) state[k].min = Math.min(90, Math.max(1, Math.round(saved[k].min)));
     }
-    if (saved.tab === 'rondje') state.tab = 'rondje';
+    if (saved.tab === 'rondje' || saved.tab === 'training') state.tab = saved.tab;
+    state.training = cleanTraining(saved.training);
     const lp = saved.loop;
     if (lp && typeof lp === 'object') {
       if (lp.by === 'afstand' || lp.by === 'tijd') state.loop.by = lp.by;
