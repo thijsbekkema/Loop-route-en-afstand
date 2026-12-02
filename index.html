@@ -236,14 +236,15 @@ body.tab-training #more > :not(.version){display:none!important}
 .link{border:0;background:none;padding:0;color:var(--fries);text-decoration:underline;font-size:12px;cursor:pointer}
 @media (prefers-color-scheme: dark){ .link{color:#8FA8F0} }
 
-.wp{display:grid;place-items:center}
-.wp i{display:block}
-.wp-mid i{width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--fries);box-shadow:0 1px 3px rgba(0,0,0,.35)}
-.wp-end i{width:22px;height:22px;border-radius:50%;background:var(--fries);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);
-  display:grid;place-items:center}
-.wp-end i::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
-.wp-start i{width:22px;height:22px;border-radius:50%;background:#1E9E50;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.wp-pending i{opacity:.5}
+.wp{display:grid;place-items:center;overflow:visible}
+.wp i{display:grid;place-items:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 6px;border-radius:12px;
+  font:700 12px/1 var(--font);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.wp-mid i{background:#fff;color:var(--fries);border:2.5px solid var(--fries)}
+.wp-end i{background:var(--fries);color:#fff;border:2.5px solid #fff}
+.wp-start i{background:#1E9E50;color:#fff;border:2.5px solid #fff}
+.leaflet-marker-icon.wp-hidden{opacity:0;pointer-events:none!important}
+.pop-list{display:grid;gap:6px}
 .leaflet-popup-content-wrapper{border-radius:12px}
 .leaflet-popup-content{margin:8px}
 .pop-del{border:0;background:var(--pompe);color:#fff;font-weight:600;font-size:14px;border-radius:9px;padding:9px 12px;cursor:pointer}
@@ -421,7 +422,7 @@ body.tab-training #more > :not(.version){display:none!important}
       Tik op een punt om het te verwijderen, sleep om het te verplaatsen.<br>
       <button class="link" id="clearCache">Opgeslagen kaartdata wissen</button></p>
     <p class="foot" id="regionNote" hidden></p>
-    <p class="version">Afstand · versie 1.17 · 25 november 2026</p>
+    <p class="version">Afstand · versie 1.18 · 2 december 2026</p>
   </div>
 </section>
 
@@ -1048,35 +1049,72 @@ document.querySelectorAll('.layers button').forEach(b => b.onclick = () => {
 map.attributionControl.setPosition('topright');
 const routeLayer = L.layerGroup().addTo(map);
 
-const icons = {
-  start: L.divIcon({ className: 'wp wp-start', html: '<i></i>', iconSize: [40, 40], iconAnchor: [20, 20] }),
-  mid: L.divIcon({ className: 'wp wp-mid', html: '<i></i>', iconSize: [36, 36], iconAnchor: [18, 18] }),
-  end: L.divIcon({ className: 'wp wp-end', html: '<i></i>', iconSize: [40, 40], iconAnchor: [20, 20] })
-};
+// Numbered points: 1 is the start (green), the last one the end (blue).
+// Points that lie on top of each other on screen share one marker, e.g. "1·5" where a loop ends at its start.
+const MARK_GROUP_PX = 14;
+const iconCache = new Map();
+function iconFor(key) {
+  if (!iconCache.has(key)) {
+    const [kind, label] = key.split('|');
+    iconCache.set(key, kind === 'hidden'
+      ? L.divIcon({ className: 'wp wp-hidden', html: '', iconSize: [1, 1], iconAnchor: [0, 0] })
+      : L.divIcon({ className: 'wp wp-' + kind, html: '<i>' + label + '</i>', iconSize: [40, 32], iconAnchor: [20, 16] }));
+  }
+  return iconCache.get(key);
+}
+// leader[k] = index of the point whose marker shows point k
+function markerGroups() {
+  const n = state.wps.length, leader = new Array(n).fill(-1);
+  const px = state.wps.map(w => map.latLngToLayerPoint([w.lat, w.lng]));
+  for (let k = 0; k < n; k++) {
+    if (leader[k] !== -1) continue;
+    leader[k] = k;
+    for (let m = k + 1; m < n; m++) if (leader[m] === -1 && px[k].distanceTo(px[m]) < MARK_GROUP_PX) leader[m] = k;
+  }
+  return leader;
+}
 function refreshMarkers() {
-  const n = state.wps.length;
+  const n = state.wps.length, leader = markerGroups();
+  const kindOf = k => (k === 0 ? 'start' : k === n - 1 ? 'end' : 'mid');
   state.wps.forEach((wp, k) => {
-    const kind = k === 0 ? 'start' : (k === n - 1 ? 'end' : 'mid');
-    if (wp.kind !== kind) { wp.marker.setIcon(icons[kind]); wp.kind = kind; }
-    wp.marker.setZIndexOffset(kind === 'start' ? 1000 : (kind === 'end' ? 500 : 0));
+    let key, z;
+    if (leader[k] !== k) { key = 'hidden|'; z = -1000; }
+    else {
+      const members = [];
+      for (let m = k; m < n; m++) if (leader[m] === k) members.push(m);
+      const kinds = members.map(kindOf);
+      const kind = kinds.includes('start') ? 'start' : kinds.includes('end') ? 'end' : 'mid';
+      key = kind + '|' + members.map(m => m + 1).join('·');
+      z = (kind === 'start' ? 1000 : kind === 'end' ? 500 : 0) + (members.length > 1 ? 2000 : 0);
+    }
+    if (wp.iconKey !== key) { wp.marker.setIcon(iconFor(key)); wp.iconKey = key; }
+    wp.marker.setZIndexOffset(z);
   });
 }
+map.on('zoomend', refreshMarkers);
 let popupGuard = 0;
 map.on('popupopen', () => { popupGuard = Infinity; });
 map.on('popupclose', () => { popupGuard = Date.now() + 400; });
 function makeMarker(wp) {
-  const m = L.marker([wp.lat, wp.lng], { icon: icons.mid, draggable: true, autoPan: true, keyboard: false }).addTo(map);
+  const m = L.marker([wp.lat, wp.lng], { icon: iconFor('mid|'), draggable: true, autoPan: true, keyboard: false }).addTo(map);
   m.on('dragend', () => movePointNow(wp, m.getLatLng()));
   m.on('click', () => {
-    const btn = document.createElement('button'); btn.className = 'pop-del'; btn.textContent = 'Punt verwijderen';
-    btn.onclick = () => { map.closePopup(); queue(() => deletePoint(wp)); };
-    L.popup({ closeButton: false, offset: [0, -12], autoPan: false }).setLatLng(m.getLatLng()).setContent(btn).openOn(map);
+    const k = state.wps.indexOf(wp); if (k < 0) return;
+    const leader = markerGroups(), box = document.createElement('div'); box.className = 'pop-list';
+    state.wps.forEach((w, i) => {
+      if (leader[i] !== leader[k]) return;
+      const btn = document.createElement('button'); btn.className = 'pop-del'; btn.textContent = 'Punt ' + (i + 1) + ' verwijderen';
+      btn.onclick = () => { map.closePopup(); queue(() => deletePoint(w)); };
+      box.appendChild(btn);
+    });
+    L.popup({ closeButton: false, offset: [0, -12], autoPan: false }).setLatLng(m.getLatLng()).setContent(box).openOn(map);
   });
   return m;
 }
 
 function render() {
   syncLoopStartMarker();
+  refreshMarkers();
   routeLayer.clearLayers();
   for (const s of state.segs) {
     if (!s) continue;
@@ -1750,7 +1788,7 @@ function syncLoopStartMarker() {
   if (!show) { if (loopStartMarker) { map.removeLayer(loopStartMarker); loopStartMarker = null; } return; }
   const ll = [state.loop.start.lat, state.loop.start.lng];
   if (!loopStartMarker) {
-    loopStartMarker = L.marker(ll, { icon: icons.start, draggable: true, keyboard: false, zIndexOffset: 1000 }).addTo(map);
+    loopStartMarker = L.marker(ll, { icon: iconFor('start|1'), draggable: true, keyboard: false, zIndexOffset: 1000 }).addTo(map);
     loopStartMarker.on('dragend', () => setLoopStart(loopStartMarker.getLatLng(), null));
   } else loopStartMarker.setLatLng(ll);
 }
