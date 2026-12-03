@@ -95,8 +95,8 @@ button:focus-visible,input:focus-visible+i{outline:2px solid var(--fries);outlin
   #toast{left:auto;right:16px;width:368px;margin:0}
 }
 
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;margin:-4px -4px 12px;border-bottom:1px solid var(--line)}
-.tabs button{border:0;background:none;padding:10px 4px 11px;font-size:16px;font-weight:600;color:var(--muted);
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:-4px -4px 12px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:10px 2px 11px;font-size:15px;font-weight:600;color:var(--muted);
   border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--fries)}
 .loopStart{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 2px 10px}
@@ -154,14 +154,14 @@ button:focus-visible,input:focus-visible+i{outline:2px solid var(--fries);outlin
 
 #more{margin-top:14px}
 /* training tab: no map, only the schedule */
-body.tab-training #mapWrap{display:none}
-body.tab-training #sheet{margin-top:0;border-radius:0;box-shadow:none;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
-body.tab-training .modes,body.tab-training .readout,body.tab-training #extra,body.tab-training #miniBar,
-body.tab-training #issue,body.tab-training .actions{display:none!important}
-body.tab-training #more > :not(.version){display:none!important}
+body.nomap #mapWrap{display:none}
+body.nomap #sheet{margin-top:0;border-radius:0;box-shadow:none;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+body.nomap .modes,body.nomap .readout,body.nomap #extra,body.nomap #miniBar,
+body.nomap #issue,body.nomap .actions{display:none!important}
+body.nomap #more > :not(.version){display:none!important}
 @media (min-width:900px){
-  body.tab-training{display:block;height:auto;overflow:auto}
-  body.tab-training #sheet{height:auto;max-width:640px;margin:0 auto;overflow:visible}
+  body.nomap{display:block;height:auto;overflow:auto}
+  body.nomap #sheet{height:auto;max-width:640px;margin:0 auto;overflow:visible}
 }
 .tcard{background:var(--surface-2);border-radius:14px;padding:12px;margin-bottom:10px}
 .tcard .segm{background:var(--line)}
@@ -193,6 +193,43 @@ body.tab-training #more > :not(.version){display:none!important}
 .repChip[aria-pressed="true"]{background:var(--fries);color:#fff}
 .reps .mins{padding:0}
 .trainHint{font-size:13px;color:var(--muted);margin:-2px 2px 12px;line-height:1.4}
+.coachIntro{font-size:15px;line-height:1.45;margin:2px 2px 14px}
+.cfield{margin:0 0 16px}
+.clabel{display:block;font-size:14px;font-weight:600;margin:0 2px 7px}
+.clabel small{font-weight:400;color:var(--muted)}
+.ctypes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ctypes button{border:1.5px solid var(--line);background:var(--surface);border-radius:11px;padding:10px 4px;font-size:14px;font-weight:600;
+  color:var(--ink);cursor:pointer;line-height:1.2}
+.ctypes button[aria-checked="true"]{border-color:var(--fries);background:var(--fries);color:#fff}
+.segm.three{grid-template-columns:repeat(3,1fr)}
+.cfield .loopVal{padding-top:8px}
+#coachZones{margin:0;flex:1;min-width:150px}
+#coachWens{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);
+  font:400 15px/1.4 var(--font);padding:10px 12px;resize:vertical;-webkit-user-select:text;user-select:text}
+.primary.wide{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+.primary:disabled{opacity:.7;cursor:default}
+.cres{margin-top:18px;background:var(--surface-2);border-radius:16px;padding:14px}
+.cbadge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--line);color:var(--ink)}
+.cbadge.ai{background:var(--fries);color:#fff}
+.cres h3{font-size:20px;line-height:1.25;margin:10px 0 4px}
+.cuitleg{font-size:15px;line-height:1.45;margin:0 0 12px}
+.csteps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.cstep{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:11px;padding:10px 12px}
+.cstep i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--polder)}
+.cstep.eff i{background:var(--pompe)}
+.cstep b{flex:1;font-weight:600;font-size:15px;min-width:0}
+.cstep span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.crep{border-left:3px solid var(--fries);padding-left:9px;display:grid;gap:6px}
+.crep > p{margin:2px 0 0;font-size:14px;font-weight:700;color:var(--fries)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .crep > p{color:#8FA8F0} }
+.ctot{display:flex;justify-content:space-between;gap:12px;background:var(--ink);color:var(--surface);border-radius:13px;padding:12px 14px;margin-bottom:12px}
+.ctot small{display:block;font-size:12px;opacity:.75}
+.ctot b{display:block;font-size:26px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.ctot div:last-child{text-align:right}
+.ctips{margin:0 0 6px;padding-left:20px;font-size:14px;line-height:1.45}
+.ctips li{margin-bottom:4px}
+.cres .loopBtns{margin-top:12px}
+.cres .secondary{background:var(--surface)}
 .trainTotals{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:5;background:var(--ink);color:var(--surface);
   border-radius:16px;padding:14px 16px;margin-top:4px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
 .ttRow{display:flex;justify-content:space-between;gap:12px}
@@ -288,6 +325,7 @@ body.tab-training #more > :not(.version){display:none!important}
     <button role="tab" data-tab="tekenen">Tekenen</button>
     <button role="tab" data-tab="rondje">Rondje</button>
     <button role="tab" data-tab="training">Training</button>
+    <button role="tab" data-tab="coach">Coach</button>
   </div>
   <div class="modes" role="radiogroup" aria-label="Activiteit">
     <button role="radio" data-mode="hardlopen">Hardlopen</button>
@@ -306,6 +344,57 @@ body.tab-training #more > :not(.version){display:none!important}
       <p class="ttSub" id="ttSub"></p>
       <button class="ttBtn" id="ttLoop">Maak een rondje van deze afstand</button>
     </div>
+  </div>
+
+  <div id="coachPanel" hidden>
+    <p class="coachIntro">Vertel wat je vandaag wilt lopen, dan stelt de coach een hardlooptraining voor.</p>
+    <div class="cfield">
+      <span class="clabel">Soort training</span>
+      <div class="ctypes" role="radiogroup" aria-label="Soort training">
+        <button role="radio" data-ctype="duurloop">Duurloop</button>
+        <button role="radio" data-ctype="interval">Interval</button>
+        <button role="radio" data-ctype="tempo">Tempoloop</button>
+        <button role="radio" data-ctype="lang">Lange duurloop</button>
+        <button role="radio" data-ctype="herstel">Herstelloop</button>
+        <button role="radio" data-ctype="verras">Verras me</button>
+      </div>
+    </div>
+    <div class="cfield">
+      <span class="clabel">Hoeveel wil je lopen?</span>
+      <div class="segm" role="radiogroup" aria-label="Tijd of afstand">
+        <button role="radio" data-cby="tijd">Tijd</button>
+        <button role="radio" data-cby="afstand">Afstand</button>
+      </div>
+      <div class="loopVal">
+        <div class="mins">
+          <button id="coachMinus" aria-label="Minder">−</button>
+          <input id="coachVal" type="text" inputmode="decimal" aria-label="Gewenste tijd of afstand">
+          <span id="coachUnit">min</span>
+          <button id="coachPlus" aria-label="Meer">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="cfield">
+      <span class="clabel">Je huidige 5 km-tijd</span>
+      <div class="trow" style="margin-top:0">
+        <label class="tfield"><input id="coach5k" inputmode="decimal" aria-label="Je huidige 5 km-tijd in minuten en seconden"><span>min</span></label>
+        <p class="note" id="coachZones"></p>
+      </div>
+    </div>
+    <div class="cfield">
+      <span class="clabel">Hoe voel je je vandaag?</span>
+      <div class="segm three" role="radiogroup" aria-label="Gevoel">
+        <button role="radio" data-cfeel="fris">Fris</button>
+        <button role="radio" data-cfeel="normaal">Normaal</button>
+        <button role="radio" data-cfeel="moe">Moe</button>
+      </div>
+    </div>
+    <div class="cfield" id="coachWensField" hidden>
+      <label class="clabel" for="coachWens">Extra wensen <small>(optioneel)</small></label>
+      <textarea id="coachWens" rows="2" maxlength="300" placeholder="Bijvoorbeeld: ik train voor een 10 km, liever korte intervallen"></textarea>
+    </div>
+    <button class="primary wide" id="coachGo">Maak schema</button>
+    <div id="coachResult" aria-live="polite"></div>
   </div>
 
   <div id="loopPanel" hidden>
@@ -422,7 +511,7 @@ body.tab-training #more > :not(.version){display:none!important}
       Tik op een punt om het te verwijderen, sleep om het te verplaatsen.<br>
       <button class="link" id="clearCache">Opgeslagen kaartdata wissen</button></p>
     <p class="foot" id="regionNote" hidden></p>
-    <p class="version">Afstand · versie 1.18 · 2 december 2026</p>
+    <p class="version">Afstand · versie 1.19 · 3 december 2026</p>
   </div>
 </section>
 
@@ -679,7 +768,7 @@ const $ = id => document.getElementById(id);
 const SURF_DEFAULTS = { hardlopen: { paved: true, unpaved: false }, trail: { paved: false, unpaved: true }, wandelen: { paved: true, unpaved: true } };
 const state = { mode: 'hardlopen', paved: true, unpaved: false, surf: JSON.parse(JSON.stringify(SURF_DEFAULTS)), follow: true, paces: { wandelen: 720, hardlopen: 360, trail: 420 },
   wu: { on: false, min: 10 }, cd: { on: false, min: 10 }, layer: 'topo', home: null, stats: true,
-  tab: 'tekenen', loop: { by: 'afstand', km: 10, min: 60, start: null }, training: defaultTraining(), wps: [], segs: [] };
+  tab: 'tekenen', loop: { by: 'afstand', km: 10, min: 60, start: null }, training: defaultTraining(), coach: defaultCoach(), wps: [], segs: [] };
 // Each tab keeps its own route; the inactive one is parked here.
 const routes = { tekenen: null, rondje: null };
 let loopStartMarker = null, loopCands = [], loopIdx = 0;
@@ -689,7 +778,7 @@ const graph = new Graph();
 function save() {
   try {
     localStorage.setItem(STORE, JSON.stringify({ mode: state.mode, paved: state.paved, unpaved: state.unpaved, follow: state.follow,
-      paces: state.paces, wu: state.wu, cd: state.cd, layer: state.layer, home: state.home, stats: state.stats, surf: state.surf, tab: state.tab, loop: state.loop, training: state.training, routes: routesOut(), loopSegs: loopSegsOut() }));
+      paces: state.paces, wu: state.wu, cd: state.cd, layer: state.layer, home: state.home, stats: state.stats, surf: state.surf, tab: state.tab, loop: state.loop, training: state.training, coach: state.coach, routes: routesOut(), loopSegs: loopSegsOut() }));
   } catch (e) { /* private mode or full */ }
   if (typeof scheduleStats === 'function') scheduleStats();
 }
@@ -1552,11 +1641,14 @@ regionReady.then(() => {
 });
 
 /* --- tabs --- */
+function NOMAP(tab) { return tab === 'training' || tab === 'coach'; }
 function syncTabUI() {
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
   $('loopPanel').hidden = state.tab !== 'rondje';
   $('trainPanel').hidden = state.tab !== 'training';
-  document.body.classList.toggle('tab-training', state.tab === 'training');
+  $('coachPanel').hidden = state.tab !== 'coach';
+  if (state.tab === 'coach') renderCoach();
+  document.body.classList.toggle('nomap', NOMAP(state.tab));
   if (state.tab === 'training') renderTraining();
   syncLoopUI(); updateStats();
 }
@@ -1564,13 +1656,14 @@ function switchTab(tab) {
   if (tab === state.tab) return;
   sendRouteStats();
   for (const wp of state.wps) map.removeLayer(wp.marker);
-  const wasTraining = state.tab === 'training';
-  if (!wasTraining) routes[state.tab] = { wps: state.wps, segs: state.segs, stale: false };
+  const wasNoMap = NOMAP(state.tab);
+  if (!wasNoMap) routes[state.tab] = { wps: state.wps, segs: state.segs, stale: false };
   state.tab = tab;
-  const r = (tab !== 'training' && routes[tab]) || { wps: [], segs: [], stale: false };
-  if (tab !== 'training') routes[tab] = null;
-  if (wasTraining) setTimeout(() => map.invalidateSize(), 60);
+  const r = (!NOMAP(tab) && routes[tab]) || { wps: [], segs: [], stale: false };
+  if (!NOMAP(tab)) routes[tab] = null;
+  if (wasNoMap && !NOMAP(tab)) setTimeout(() => map.invalidateSize(), 60);
   if (tab === 'training') { window.scrollTo(0, 0); countFeature('functie-training', 'Training'); }
+  if (tab === 'coach') { window.scrollTo(0, 0); countFeature('functie-coach', 'Coach'); }
   state.wps = r.wps; state.segs = r.segs;
   for (const wp of state.wps) wp.marker.addTo(map);
   if (tab === 'rondje' && !state.loop.start && state.home) state.loop.start = { lat: state.home.lat, lng: state.home.lng, name: state.home.name };
@@ -1679,8 +1772,8 @@ function renderTraining() {
   updateTrainTotals();
 }
 function trainObj(k) { return k === 'wu' || k === 'cd' ? state.training[k] : state.training.blocks[Number(k.slice(1))]; }
-function trainTotals() {
-  const T = state.training, t = { sec: 0, km: 0, effSec: 0, effKm: 0, restSec: 0, restKm: 0 };
+function trainTotals(T = state.training) {
+  const t = { sec: 0, km: 0, effSec: 0, effKm: 0, restSec: 0, restKm: 0 };
   for (const k of ['wu', 'cd']) if (T[k].on) { const c = partCalc(Object.assign({ by: 'tijd' }, T[k])); t.sec += c.sec; t.km += c.km; }
   for (const b of T.blocks) {
     const c = partCalc(b);
@@ -1765,6 +1858,328 @@ function countFeature(path, title) {
   featuresCounted.add(path);
   try { window.goatcounter.count({ path, title, event: true }); } catch (e) { /* best effort */ }
 }
+
+/* --- running coach ("Coach") --- */
+const COACH_URL = String(window.COACH_URL || '').trim();
+const COACH_TYPES = { duurloop: 'Duurloop', interval: 'Interval', tempo: 'Tempoloop', lang: 'Lange duurloop', herstel: 'Herstelloop', verras: 'Verras me' };
+function defaultCoach() { return { type: 'duurloop', by: 'tijd', min: 45, km: 8, t5k: 1800, feel: 'normaal', wens: '', seed: 0, result: null }; }
+function cleanCoach(x) {
+  const d = defaultCoach();
+  if (!x || typeof x !== 'object') return d;
+  const num = (v, lo, hi, def) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : def);
+  const c = {
+    type: COACH_TYPES[x.type] ? x.type : d.type, by: x.by === 'afstand' ? 'afstand' : 'tijd',
+    min: Math.round(num(x.min, 15, 240, d.min)), km: Math.round(num(x.km, 2, 42.2, d.km) * 10) / 10,
+    t5k: Math.round(num(x.t5k, 840, 3600, d.t5k)), feel: ['fris', 'normaal', 'moe'].includes(x.feel) ? x.feel : 'normaal',
+    wens: typeof x.wens === 'string' ? x.wens.slice(0, 300) : '', seed: Math.round(num(x.seed, 0, 1e9, 0)), result: null
+  };
+  const r = x.result;
+  if (r && typeof r === 'object' && r.training && Array.isArray(r.training.blocks) && r.training.blocks.length) {
+    const training = cleanTraining(r.training);
+    c.result = {
+      titel: String(r.titel || 'Training').slice(0, 60), uitleg: String(r.uitleg || '').slice(0, 400),
+      tips: Array.isArray(r.tips) ? r.tips.slice(0, 4).map(s => String(s).slice(0, 200)) : [],
+      labels: training.blocks.map((b, i) => String((Array.isArray(r.labels) && r.labels[i]) || '').slice(0, 40)),
+      wuLabel: String(r.wuLabel || '').slice(0, 40), cdLabel: String(r.cdLabel || '').slice(0, 40),
+      training, bron: r.bron === 'ai' ? 'ai' : 'lokaal', note: String(r.note || '').slice(0, 200),
+      doel: String(r.doel || '').slice(0, 40)
+    };
+  }
+  return c;
+}
+// Pace zones (seconds per km) derived from the 5 km time.
+function coachZones(t5k) {
+  const p = t5k / 5;
+  return { herstel: p * 1.38, rustig: p * 1.27, lang: p * 1.30, marathon: p * 1.15, drempel: p * 1.07, interval: p * 0.98, sprint: p * 0.93, dribbel: p * 1.45 };
+}
+function coachInput(seed) {
+  const C = state.coach;
+  return { soort: C.type, by: C.by, minuten: C.min, km: C.km, t5k: C.t5k, gevoel: C.feel, wensen: COACH_URL ? C.wens.trim() : '', variant: seed };
+}
+// mulberry32: neighbouring seeds give unrelated numbers, so "Andere variant" really varies
+function seededRandom(seed) {
+  let a = (seed ^ 0x9E3779B9) >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let x = Math.imul(a ^ (a >>> 15), a | 1);
+    x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+// Built-in coach: fixed training rules. Returns the same shape as the AI answer.
+function localPlanFor(inp, T) {
+  const z = coachZones(inp.t5k), moe = inp.gevoel === 'moe', fris = inp.gevoel === 'fris';
+  const rnd = seededRandom(inp.variant * 7919 + 13), pick = n => Math.floor(rnd() * n);
+  const P = s => fmtClock(s);
+  const blk = (soort, label, minuten, tempo, herhalen = false, afstand_km = 0) => ({ soort, label, minuten, afstand_km, tempo: P(tempo), herhalen });
+  let type = inp.soort;
+  if (type === 'verras') {
+    const opts = moe ? ['duurloop', 'herstel'] : (T >= 60 ? ['duurloop', 'interval', 'tempo', 'lang'] : ['duurloop', 'interval', 'tempo']);
+    type = opts[pick(opts.length)];
+  }
+  const plan = { titel: '', uitleg: '', warmingup_minuten: 0, warmingup_tempo: P(z.rustig), blokken: [], herhalingen: 1,
+    coolingdown_minuten: 0, coolingdown_tempo: P(z.rustig), tips: [] };
+  const slow = moe ? 1.03 : 1;
+  if (type === 'duurloop' || type === 'lang') {
+    const base = type === 'lang' ? z.lang : z.rustig;
+    const v = moe ? 0 : pick(3);
+    if (v === 1 && T >= 25) {
+      const n = fris ? 8 : 6;
+      plan.blokken = [blk('inspanning', 'Rustig duurlopen', Math.max(10, Math.round(T - n)), base),
+        blk('inspanning', 'Versnelling', 20 / 60, z.sprint, true), blk('rust', 'Uitlopen', 40 / 60, z.dribbel, true)];
+      plan.herhalingen = n;
+      plan.titel = (type === 'lang' ? 'Lange duurloop' : 'Duurloop') + ' met versnellingen';
+      plan.uitleg = 'Een rustige duurloop voor je uithouding, afgesloten met korte versnellingen voor een soepele, snelle pas.';
+    } else if (v === 2 && T >= 30) {
+      const a = Math.round(T * 0.5), b = Math.round(T * 0.3), c = Math.max(5, Math.round(T - a - b));
+      plan.blokken = [blk('inspanning', 'Rustig', a, base), blk('inspanning', 'Iets sneller', b, (base + z.marathon) / 2),
+        blk('inspanning', 'Marathontempo', c, z.marathon)];
+      plan.titel = 'Progressieve ' + (type === 'lang' ? 'lange duurloop' : 'duurloop');
+      plan.uitleg = 'Je begint rustig en loopt steeds iets sneller. Zo train je je uithouding en leer je op het eind door te zetten.';
+    } else {
+      plan.blokken = [blk('inspanning', 'Rustig duurlopen', Math.round(T * (moe ? 0.85 : 1)), base * slow)];
+      plan.titel = type === 'lang' ? 'Lange duurloop' : 'Rustige duurloop';
+      plan.uitleg = (type === 'lang' ? 'Lang en rustig: de basis voor je uithouding en vetverbranding.' : 'Rustig en ontspannen lopen bouwt je basisconditie op zonder je te vermoeien.')
+        + (moe ? ' Omdat je moe bent, is hij wat korter en rustiger.' : '');
+    }
+    plan.tips = ['Je moet tijdens het lopen nog in hele zinnen kunnen praten.',
+      type === 'lang' ? 'Neem bij meer dan 75 minuten iets te drinken mee.' : 'Liever iets te langzaam dan te snel.'];
+  } else if (type === 'herstel') {
+    const capped = T > 45;
+    plan.blokken = [blk('inspanning', 'Heel rustig lopen', Math.round(Math.min(T, 45) * (moe ? 0.85 : 1)), z.herstel)];
+    plan.titel = 'Herstelloop';
+    plan.uitleg = 'Een korte, heel rustige loop helpt je lichaam herstellen van zwaardere trainingen.'
+      + (capped ? ' Een herstelloop houd je kort, daarom duurt hij hooguit 45 minuten.' : '');
+    plan.tips = ['Langzaam is hier het doel: liever te rustig dan te snel.', 'Wandelen tussendoor mag gewoon.'];
+  } else {
+    const wu = T >= 40 ? (type === 'interval' ? 12 : 10) : (T >= 28 ? 8 : 6), cd = T >= 40 ? 8 : (T >= 28 ? 5 : 4);
+    const M = Math.max(6, T - wu - cd);
+    plan.warmingup_minuten = wu; plan.coolingdown_minuten = cd;
+    if (type === 'tempo') {
+      const thr = z.drempel * slow, v = pick(3);
+      if (v === 0) {
+        const main = Math.round(Math.min(M, moe ? 15 : 30));
+        plan.blokken = [blk('inspanning', 'Tempo', main, thr)];
+        if (M - main >= 3) plan.blokken.push(blk('inspanning', 'Rustig uitlopen', Math.round(M - main), z.rustig));
+        plan.titel = main + ' minuten tempo';
+      } else {
+        let on = v === 1 ? 8 : 5, off = v === 1 ? 2 : 1;
+        if (M < 2 * (on + off)) { on = Math.max(3, Math.floor(M / 2) - 1); off = 1; }
+        let n = Math.max(2, Math.min(6, Math.floor((M + off) / (on + off))));
+        if (moe) n = Math.max(2, n - 1);
+        plan.blokken = [blk('inspanning', 'Tempo', on, thr, true), blk('rust', 'Dribbelen', off, z.dribbel, true)];
+        plan.herhalingen = n;
+        plan.titel = n + ' × ' + on + ' minuten tempo';
+      }
+      plan.uitleg = 'Lopen rond je drempeltempo maakt je sneller over langere afstanden zoals 5 en 10 km.';
+      plan.tips = ['Tempo voelt "comfortabel zwaar": je kunt nog een paar woorden zeggen, geen hele zinnen.', 'Houd een gelijkmatig tempo aan.'];
+    } else {
+      const v = pick(4);
+      if (v === 3 && M >= 10 && M <= 45) {
+        const hard = z.interval * slow, d = z.dribbel;
+        plan.blokken = [blk('inspanning', 'Hard', 1, hard, true), blk('rust', 'Dribbelen', 1, d, true), blk('inspanning', 'Hard', 2, hard, true),
+          blk('rust', 'Dribbelen', 1, d, true), blk('inspanning', 'Hard', 3, hard, true), blk('rust', 'Dribbelen', 1.5, d, true)];
+        plan.herhalingen = Math.max(1, Math.min(4, Math.floor(M / 9.5) - (moe ? 1 : 0)));
+        plan.titel = 'Ladderinterval';
+        plan.uitleg = 'Herhalingen van 1, 2 en 3 minuten die steeds langer worden: afwisselend en goed voor je snelheid en uithouding.';
+      } else if (v === 2) {
+        const unit = 0.4 * z.sprint + 90;
+        let n = Math.max(2, Math.min(12, Math.round(M * 60 / unit)));
+        if (moe) n = Math.max(2, Math.round(n * 0.7));
+        plan.blokken = [blk('inspanning', 'Hard', 0, z.sprint * slow, true, 0.4), blk('rust', 'Dribbelen', 1.5, z.dribbel, true)];
+        plan.herhalingen = n;
+        plan.titel = n + ' × 400 meter';
+        plan.uitleg = 'Korte, snelle stukken van 400 meter verbeteren je snelheid en looptechniek.';
+      } else {
+        const on = v === 0 ? 3 : 1, off = v === 0 ? 2 : 1;
+        let n = Math.max(2, Math.min(v === 0 ? 10 : 15, Math.round(M / (on + off))));
+        if (moe) n = Math.max(2, Math.round(n * 0.7));
+        plan.blokken = [blk('inspanning', 'Hard', on, (v === 0 ? z.interval : z.interval * 0.97) * slow, true), blk('rust', 'Dribbelen', off, z.dribbel, true)];
+        plan.herhalingen = n;
+        plan.titel = n + ' × ' + on + (on > 1 ? ' minuten' : ' minuut') + ' hard';
+        plan.uitleg = v === 0 ? 'Herhalingen van 3 minuten rond je 5 km-tempo vergroten je zuurstofopname (VO2max).' : 'Korte, felle herhalingen van een minuut voor snelheid en een sterk hart.';
+      }
+      plan.tips = ['Begin de eerste herhaling niet te snel: de laatste moet ongeveer even snel gaan.', 'In de rustblokken dribbel je rustig door; wandelen mag ook.'];
+    }
+  }
+  if (plan.warmingup_minuten > 0) {
+    // fill the time that the intervals leave free with an easy run (after the warm-up)
+    const M = Math.max(6, T - plan.warmingup_minuten - plan.coolingdown_minuten);
+    const used = plan.blokken.reduce((a, b) => {
+      const s = b.afstand_km > 0 ? b.afstand_km * parseClock(b.tempo) : b.minuten * 60;
+      return a + s * (b.herhalen ? plan.herhalingen : 1);
+    }, 0) / 60;
+    if (M - used >= 4 && plan.blokken.length < 10) plan.blokken.unshift(blk('inspanning', 'Rustig duurlopen', Math.round(M - used), z.rustig));
+  }
+  if (moe) plan.tips.unshift('Voel je je na de warming-up nog steeds moe? Maak er dan een rustige duurloop van, of sla de training over.');
+  return plan;
+}
+function planMinutes(plan) { return trainTotals(planToResult(plan, 'lokaal').training); }
+function localPlan(inp) {
+  const z = coachZones(inp.t5k);
+  if (inp.soort === 'verras') {
+    const T0 = inp.by === 'afstand' ? inp.km * z.rustig / 60 : inp.minuten, rnd = seededRandom(inp.variant * 104729 + 7);
+    const opts = inp.gevoel === 'moe' ? ['duurloop', 'herstel'] : (T0 >= 60 ? ['duurloop', 'interval', 'tempo', 'lang'] : ['duurloop', 'interval', 'tempo']);
+    inp = Object.assign({}, inp, { soort: opts[Math.floor(rnd() * opts.length)] });
+  }
+  if (inp.by !== 'afstand') return localPlanFor(inp, inp.minuten);
+  // distance goal: adjust the planned time until the distance fits
+  let T = inp.km * z.rustig / 60, plan = localPlanFor(inp, T);
+  for (let i = 0; i < 4; i++) {
+    const km = planMinutes(plan).km;
+    if (!(km > 0) || Math.abs(km - inp.km) / inp.km < 0.04) break;
+    T = Math.max(10, T * inp.km / km);
+    plan = localPlanFor(inp, T);
+  }
+  return plan;
+}
+// AI answer or built-in plan -> result that the Training tab understands
+function planToResult(p, bron) {
+  if (!p || typeof p !== 'object' || !Array.isArray(p.blokken) || !p.blokken.length) throw new Error('leeg schema');
+  const paceSec = tempo => { const s = parseClock(String(tempo || '')); return s >= 120 && s <= 1500 ? s : NaN; };
+  const num = v => (Number.isFinite(+v) ? +v : 0);
+  const edge = (min, tempo) => {
+    const s = paceSec(tempo) || 450;
+    return { on: num(min) > 0, sec: Math.round(Math.min(3600, Math.max(60, num(min) * 60 || 300))), kmh: 3600 / s, unit: s > 600 ? 'kmh' : 'pace' };
+  };
+  const src = p.blokken.slice(0, 10);
+  const blocks = src.map(b => {
+    const rust = b && b.soort === 'rust', s = paceSec(b && b.tempo) || (rust ? 480 : 330);
+    const byKm = num(b && b.afstand_km) > 0 && !(num(b && b.minuten) > 0);
+    return { type: rust ? 'rust' : 'inspanning', by: byKm ? 'afstand' : 'tijd',
+      sec: Math.round(Math.min(36000, Math.max(6, num(b && b.minuten) * 60 || 60))), km: Math.min(100, Math.max(0.01, num(b && b.afstand_km) || 1)),
+      kmh: 3600 / s, unit: s > 600 ? 'kmh' : 'pace', rep: !!(b && b.herhalen) };
+  });
+  const reps = Math.round(Math.min(30, Math.max(1, num(p.herhalingen) || 1)));
+  const training = cleanTraining({ v: 2, reps, wu: edge(p.warmingup_minuten, p.warmingup_tempo), cd: edge(p.coolingdown_minuten, p.coolingdown_tempo), blocks });
+  return {
+    titel: String(p.titel || 'Training').slice(0, 60), uitleg: String(p.uitleg || '').slice(0, 400),
+    tips: Array.isArray(p.tips) ? p.tips.slice(0, 4).map(s => String(s).slice(0, 200)).filter(Boolean) : [],
+    labels: src.map(b => String((b && b.label) || '').slice(0, 40)), wuLabel: 'Warming-up', cdLabel: 'Cooling-down',
+    training, bron, note: ''
+  };
+}
+async function coachAI(inp) {
+  const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 30000);
+  try {
+    const r = await fetch(COACH_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(inp), signal: ctrl.signal });
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j || !j.schema) throw new HttpError(r.status, (j && j.error) || '');
+    return j.schema;
+  } finally { clearTimeout(to); }
+}
+let coachBusy = false;
+async function runCoach(again) {
+  if (coachBusy) return;
+  const C = state.coach;
+  C.seed = again ? (C.seed + 1) % 1e9 : Math.floor(Math.random() * 1e6);
+  const inp = coachInput(C.seed);
+  coachBusy = true; renderCoachForm();
+  let res = null, note = '';
+  if (COACH_URL) {
+    try { res = planToResult(await coachAI(inp), 'ai'); }
+    catch (e) { note = e && e.status === 429 ? 'De AI-coach krijgt nu te veel aanvragen. Dit schema is gemaakt met vaste trainingsregels.' : 'De AI-coach is nu niet bereikbaar. Dit schema is gemaakt met vaste trainingsregels.'; }
+  }
+  if (!res) {
+    res = planToResult(localPlan(inp), 'lokaal');
+    // for "Andere variant", look for a plan that differs from the one on screen
+    const prev = again && C.result ? C.result.titel : null;
+    for (let k = 1; prev && res.titel === prev && k < 8; k++) {
+      C.seed = (C.seed + 1) % 1e9;
+      res = planToResult(localPlan(coachInput(C.seed)), 'lokaal');
+    }
+  }
+  res.note = note;
+  res.doel = C.by === 'afstand' ? nf1.format(C.km) + ' km' : C.min + ' min';
+  C.result = res; coachBusy = false;
+  countFeature('coach-' + res.bron, res.bron === 'ai' ? 'Coach (AI)' : 'Coach (vaste regels)');
+  save(); renderCoach();
+  const el = $('coachResult');
+  if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function coachStepHTML(name, sec, km, by, kmh, unit, eff) {
+  const amount = by === 'afstand' ? fmtKmShort(km) : fmtClock(sec);
+  const speed = unit === 'kmh' ? nf1.format(kmh) + ' km/u' : fmtClock(3600 / kmh) + '/km';
+  return '<li class="cstep' + (eff ? ' eff' : '') + '"><i></i><b>' + esc(name) + '</b><span>' + amount + ' · ' + speed + '</span></li>';
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function renderCoachForm() {
+  const C = state.coach;
+  document.querySelectorAll('[data-ctype]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.ctype === C.type)));
+  document.querySelectorAll('[data-cby]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.cby === C.by)));
+  document.querySelectorAll('[data-cfeel]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.cfeel === C.feel)));
+  if (document.activeElement !== $('coachVal')) $('coachVal').value = C.by === 'afstand' ? nf1.format(C.km) : String(C.min);
+  $('coachUnit').textContent = C.by === 'afstand' ? 'km' : 'min';
+  if (document.activeElement !== $('coach5k')) $('coach5k').value = fmtClock(C.t5k);
+  const z = coachZones(C.t5k);
+  $('coachZones').textContent = 'Rustig ' + fmtClock(z.rustig) + ' · Tempo ' + fmtClock(z.drempel) + ' · Interval ' + fmtClock(z.interval) + ' per km';
+  $('coachWensField').hidden = !COACH_URL;
+  if (document.activeElement !== $('coachWens')) $('coachWens').value = C.wens;
+  $('coachGo').disabled = coachBusy;
+  $('coachGo').innerHTML = coachBusy ? '<span class="spin" aria-hidden="true"></span>Schema maken…' : (C.result ? 'Nieuw schema maken' : 'Maak schema');
+}
+function renderCoach() {
+  renderCoachForm();
+  const R = state.coach.result, box = $('coachResult');
+  if (!R) { box.innerHTML = ''; return; }
+  const T = R.training, tot = trainTotals(T);
+  let steps = '';
+  if (T.wu.on) steps += coachStepHTML(R.wuLabel || 'Warming-up', T.wu.sec, 0, 'tijd', T.wu.kmh, T.wu.unit, false);
+  const name = (b, i) => R.labels[i] || (b.type === 'rust' ? 'Rust' : 'Inspanning');
+  const multi = T.reps > 1;
+  for (let i = 0; i < T.blocks.length;) {
+    const b = T.blocks[i];
+    if (multi && b.rep) {
+      let inner = '';
+      while (i < T.blocks.length && T.blocks[i].rep) {
+        const x = T.blocks[i];
+        inner += coachStepHTML(name(x, i), x.sec, x.km, x.by, x.kmh, x.unit, x.type !== 'rust'); i++;
+      }
+      steps += '<li class="crep"><p>' + T.reps + '× herhalen</p><ol class="csteps" style="margin:0">' + inner + '</ol></li>';
+    } else { steps += coachStepHTML(name(b, i), b.sec, b.km, b.by, b.kmh, b.unit, b.type !== 'rust'); i++; }
+  }
+  if (T.cd.on) steps += coachStepHTML(R.cdLabel || 'Cooling-down', T.cd.sec, 0, 'tijd', T.cd.kmh, T.cd.unit, false);
+  const badge = R.bron === 'ai' ? '<span class="cbadge ai">AI-coach</span>' : '<span class="cbadge">Vaste trainingsregels</span>';
+  box.innerHTML = '<div class="cres">' + badge
+    + '<h3>' + esc(R.titel) + '</h3>' + (R.uitleg ? '<p class="cuitleg">' + esc(R.uitleg) + '</p>' : '')
+    + '<ol class="csteps">' + steps + '</ol>'
+    + '<div class="ctot"><div><small>Afstand</small><b>' + nf2.format(tot.km) + ' km</b></div><div><small>Tijd' + (R.doel ? ' (doel ' + esc(R.doel) + ')' : '') + '</small><b>' + fmtClock(tot.sec) + '</b></div></div>'
+    + (R.tips.length ? '<ul class="ctips">' + R.tips.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '')
+    + (R.note ? '<p class="note">' + esc(R.note) + '</p>' : '')
+    + '<div class="loopBtns two"><button class="secondary" id="coachAgain">Andere variant</button><button class="primary" id="coachUse">Zet in Training</button></div>'
+    + '</div>';
+  $('coachAgain').onclick = () => runCoach(true);
+  $('coachUse').onclick = () => {
+    state.training = cleanTraining(JSON.parse(JSON.stringify(R.training)));
+    save(); switchTab('training');
+    toast('Het schema staat in Training. Pas het daar gerust aan.');
+  };
+}
+document.querySelectorAll('[data-ctype]').forEach(b => b.onclick = () => { state.coach.type = b.dataset.ctype; renderCoachForm(); save(); });
+document.querySelectorAll('[data-cby]').forEach(b => b.onclick = () => { state.coach.by = b.dataset.cby; renderCoachForm(); save(); });
+document.querySelectorAll('[data-cfeel]').forEach(b => b.onclick = () => { state.coach.feel = b.dataset.cfeel; renderCoachForm(); save(); });
+function setCoachVal(v) {
+  const C = state.coach;
+  if (Number.isFinite(v)) {
+    if (C.by === 'afstand') C.km = Math.min(42.2, Math.max(2, Math.round(v * 10) / 10));
+    else C.min = Math.min(240, Math.max(15, Math.round(v)));
+    save();
+  }
+  renderCoachForm();
+}
+$('coachVal').addEventListener('change', () => setCoachVal(parseFloat($('coachVal').value.replace(',', '.'))));
+$('coachVal').addEventListener('keydown', e => { if (e.key === 'Enter') $('coachVal').blur(); });
+$('coachMinus').onclick = () => setCoachVal(state.coach.by === 'afstand' ? state.coach.km - 1 : state.coach.min - 5);
+$('coachPlus').onclick = () => setCoachVal(state.coach.by === 'afstand' ? state.coach.km + 1 : state.coach.min + 5);
+$('coach5k').addEventListener('change', () => {
+  const s = parseClock($('coach5k').value);
+  if (s >= 840 && s <= 3600) { state.coach.t5k = Math.round(s); save(); }
+  else toast('Vul je 5 km-tijd in als minuten:seconden, tussen 14:00 en 60:00.');
+  renderCoachForm();
+});
+$('coach5k').addEventListener('keydown', e => { if (e.key === 'Enter') $('coach5k').blur(); });
+$('coachWens').addEventListener('input', () => { state.coach.wens = $('coachWens').value.slice(0, 300); save(); });
+$('coachGo').onclick = () => runCoach(false);
 
 /* --- loop generator ("Rondje maken") --- */
 function loopTargetKm() { return state.loop.by === 'afstand' ? state.loop.km : state.loop.min * 60 / state.paces[state.mode]; }
@@ -1989,7 +2404,8 @@ function applyLoop(c) {
       state[k].on = saved[k].on === true;
       if (Number.isFinite(saved[k].min)) state[k].min = Math.min(90, Math.max(1, Math.round(saved[k].min)));
     }
-    if (saved.tab === 'rondje' || saved.tab === 'training') state.tab = saved.tab;
+    if (saved.tab === 'rondje' || saved.tab === 'training' || saved.tab === 'coach') state.tab = saved.tab;
+    state.coach = cleanCoach(saved.coach);
     state.training = cleanTraining(saved.training);
     const lp = saved.loop;
     if (lp && typeof lp === 'object') {
